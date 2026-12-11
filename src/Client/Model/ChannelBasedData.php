@@ -44,6 +44,7 @@ class ChannelBasedData implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
       * Array of property to type mappings. Used for (de)serialization
       *
+      * @param ChannelBasedDataDescriptionTranslations
       * @param ChannelFeatureList
       * @param MinimumClientsVersionRequired
       * @param MarketplaceChannelList
@@ -64,6 +65,7 @@ class ChannelBasedData implements ModelInterface, ArrayAccess, \JsonSerializable
         'updateUrl' => 'string',
         'logo' => 'string',
         'description' => 'string',
+        'descriptionTranslations' => '\JTL\SCX\Lib\Channel\Client\Model\ChannelBasedDataDescriptionTranslations',
         'appId' => 'string',
         'featureList' => '\JTL\SCX\Lib\Channel\Client\Model\ChannelFeatureList',
         'minimumClientsVersionRequired' => '\JTL\SCX\Lib\Channel\Client\Model\MinimumClientsVersionRequired[]',
@@ -94,6 +96,7 @@ class ChannelBasedData implements ModelInterface, ArrayAccess, \JsonSerializable
         'updateUrl' => null,
         'logo' => null,
         'description' => null,
+        'descriptionTranslations' => null,
         'appId' => null,
         'featureList' => null,
         'minimumClientsVersionRequired' => null,
@@ -140,6 +143,7 @@ class ChannelBasedData implements ModelInterface, ArrayAccess, \JsonSerializable
         'updateUrl' => 'updateUrl',
         'logo' => 'logo',
         'description' => 'description',
+        'descriptionTranslations' => 'descriptionTranslations',
         'appId' => 'appId',
         'featureList' => 'featureList',
         'minimumClientsVersionRequired' => 'minimumClientsVersionRequired',
@@ -167,6 +171,7 @@ class ChannelBasedData implements ModelInterface, ArrayAccess, \JsonSerializable
         'updateUrl' => 'setUpdateUrl',
         'logo' => 'setLogo',
         'description' => 'setDescription',
+        'descriptionTranslations' => 'setDescriptionTranslations',
         'appId' => 'setAppId',
         'featureList' => 'setFeatureList',
         'minimumClientsVersionRequired' => 'setMinimumClientsVersionRequired',
@@ -194,6 +199,7 @@ class ChannelBasedData implements ModelInterface, ArrayAccess, \JsonSerializable
         'updateUrl' => 'getUpdateUrl',
         'logo' => 'getLogo',
         'description' => 'getDescription',
+        'descriptionTranslations' => 'getDescriptionTranslations',
         'appId' => 'getAppId',
         'featureList' => 'getFeatureList',
         'minimumClientsVersionRequired' => 'getMinimumClientsVersionRequired',
@@ -278,6 +284,7 @@ class ChannelBasedData implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->container['updateUrl'] = $data['updateUrl'] ?? null;
         $this->container['logo'] = $data['logo'] ?? null;
         $this->container['description'] = $data['description'] ?? null;
+        $this->container['descriptionTranslations'] = $data['descriptionTranslations'] ?? null;
         $this->container['appId'] = $data['appId'] ?? null;
         $this->container['featureList'] = $data['featureList'] ?? null;
         $this->container['minimumClientsVersionRequired'] = $data['minimumClientsVersionRequired'] ?? null;
@@ -505,6 +512,18 @@ class ChannelBasedData implements ModelInterface, ArrayAccess, \JsonSerializable
     public function setDescription(?string $description): ChannelBasedData
     {
         $this->container['description'] = $description;
+        return $this;
+    }
+
+
+    public function getDescriptionTranslations(): ?ChannelBasedDataDescriptionTranslations
+    {
+        return $this->container['descriptionTranslations'];
+    }
+
+    public function setDescriptionTranslations(?ChannelBasedDataDescriptionTranslations $descriptionTranslations): ChannelBasedData
+    {
+        $this->container['descriptionTranslations'] = $descriptionTranslations;
         return $this;
     }
 
