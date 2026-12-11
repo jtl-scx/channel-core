@@ -176,6 +176,13 @@ class SalesChannelTest extends AbstractApiModelTestCase
                 'setDescription',
                 true
             ],
+            'assert property descriptionTranslations' => [
+                'descriptionTranslations',
+                '\JTL\SCX\Lib\Channel\Client\Model\ChannelBasedDataDescriptionTranslations',
+                'getDescriptionTranslations',
+                'setDescriptionTranslations',
+                true
+            ],
             'assert property appId' => [
                 'appId',
                 'string',
