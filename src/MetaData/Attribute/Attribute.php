@@ -29,6 +29,12 @@ class Attribute
     private ?bool $recommended;
     private ?AttributeEnumValueList $values;
     private bool $isRepeatableSubSection;
+    private ?int $minLength;
+    private ?int $maxLength;
+    private ?int $minItems;
+    private ?int $maxItems;
+    private ?float $minimum;
+    private ?float $maximum;
 
     public function __construct(
         string $attributeId,
@@ -47,7 +53,13 @@ class Attribute
         bool|null $isVariationDimension = null,
         bool|null $recommended = null,
         AttributeEnumValueList|null $values = null,
-        bool $isRepeatableSubSection = false
+        bool $isRepeatableSubSection = false,
+        int|null $minLength = null,
+        int|null $maxLength = null,
+        int|null $minItems = null,
+        int|null $maxItems = null,
+        float|null $minimum = null,
+        float|null $maximum = null
     ) {
         $this->attributeId = $attributeId;
         $this->displayName = $displayName;
@@ -69,6 +81,12 @@ class Attribute
         $this->recommended = $recommended;
         $this->values = $values;
         $this->isRepeatableSubSection = $isRepeatableSubSection;
+        $this->minLength = $minLength;
+        $this->maxLength = $maxLength;
+        $this->minItems = $minItems;
+        $this->maxItems = $maxItems;
+        $this->minimum = $minimum;
+        $this->maximum = $maximum;
     }
 
     public function getAttributeId(): string
@@ -154,5 +172,35 @@ class Attribute
     public function isRepeatableSubSection(): bool
     {
         return $this->isRepeatableSubSection;
+    }
+
+    public function getMinLength(): ?int
+    {
+        return $this->minLength;
+    }
+
+    public function getMaxLength(): ?int
+    {
+        return $this->maxLength;
+    }
+
+    public function getMinItems(): ?int
+    {
+        return $this->minItems;
+    }
+
+    public function getMaxItems(): ?int
+    {
+        return $this->maxItems;
+    }
+
+    public function getMinimum(): ?float
+    {
+        return $this->minimum;
+    }
+
+    public function getMaximum(): ?float
+    {
+        return $this->maximum;
     }
 }

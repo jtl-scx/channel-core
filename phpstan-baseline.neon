@@ -1267,6 +1267,78 @@ parameters:
 			path: src/MetaData/Attribute/GlobalAttributeFileReader.php
 
 		-
+			message: '#^Cannot access offset ''minLength'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: src/MetaData/Attribute/GlobalAttributeFileReader.php
+
+		-
+			message: '#^Parameter \$minLength of class JTL\\SCX\\Lib\\Channel\\MetaData\\Attribute\\Attribute constructor expects int\|null, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/MetaData/Attribute/GlobalAttributeFileReader.php
+
+		-
+			message: '#^Cannot access offset ''maxLength'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: src/MetaData/Attribute/GlobalAttributeFileReader.php
+
+		-
+			message: '#^Parameter \$maxLength of class JTL\\SCX\\Lib\\Channel\\MetaData\\Attribute\\Attribute constructor expects int\|null, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/MetaData/Attribute/GlobalAttributeFileReader.php
+
+		-
+			message: '#^Cannot access offset ''minItems'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: src/MetaData/Attribute/GlobalAttributeFileReader.php
+
+		-
+			message: '#^Parameter \$minItems of class JTL\\SCX\\Lib\\Channel\\MetaData\\Attribute\\Attribute constructor expects int\|null, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/MetaData/Attribute/GlobalAttributeFileReader.php
+
+		-
+			message: '#^Cannot access offset ''maxItems'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: src/MetaData/Attribute/GlobalAttributeFileReader.php
+
+		-
+			message: '#^Parameter \$maxItems of class JTL\\SCX\\Lib\\Channel\\MetaData\\Attribute\\Attribute constructor expects int\|null, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/MetaData/Attribute/GlobalAttributeFileReader.php
+
+		-
+			message: '#^Cannot access offset ''minimum'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: src/MetaData/Attribute/GlobalAttributeFileReader.php
+
+		-
+			message: '#^Parameter \$minimum of class JTL\\SCX\\Lib\\Channel\\MetaData\\Attribute\\Attribute constructor expects float\|null, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/MetaData/Attribute/GlobalAttributeFileReader.php
+
+		-
+			message: '#^Cannot access offset ''maximum'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: src/MetaData/Attribute/GlobalAttributeFileReader.php
+
+		-
+			message: '#^Parameter \$maximum of class JTL\\SCX\\Lib\\Channel\\MetaData\\Attribute\\Attribute constructor expects float\|null, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/MetaData/Attribute/GlobalAttributeFileReader.php
+
+		-
 			message: '#^Cannot access offset ''recommended'' on mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
 			count: 1

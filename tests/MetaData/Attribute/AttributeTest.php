@@ -11,6 +11,7 @@ declare(strict_types=1);
 namespace JTL\SCX\Lib\Channel\MetaData\Attribute;
 
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -82,5 +83,109 @@ class AttributeTest extends TestCase
         $this->assertEquals($isRecommended, $attribute->isRecommended());
         $this->assertEquals($values, $attribute->getValues());
         $this->assertEquals($isRepeatableSubSection, $attribute->isRepeatableSubSection());
+    }
+
+    #[Test]
+    public function it_keeps_each_of_the_six_limits_under_its_own_getter(): void
+    {
+        $sut = new Attribute(
+            attributeId: 'a',
+            displayName: 'A',
+            minLength: 3,
+            maxLength: 70,
+            minItems: 1,
+            maxItems: 5,
+            minimum: 0.5,
+            maximum: 99.99,
+        );
+
+        self::assertSame(3, $sut->getMinLength());
+        self::assertSame(70, $sut->getMaxLength());
+        self::assertSame(1, $sut->getMinItems());
+        self::assertSame(5, $sut->getMaxItems());
+        self::assertSame(0.5, $sut->getMinimum());
+        self::assertSame(99.99, $sut->getMaximum());
+    }
+
+    #[Test]
+    public function it_takes_the_limits_as_positional_arguments_after_isRepeatableSubSection(): void
+    {
+        $sut = new Attribute(
+            'a',
+            'A',
+            null,
+            false,
+            null,
+            false,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            false,
+            3,
+            70,
+            1,
+            5,
+            0.5,
+            99.99,
+        );
+
+        self::assertSame([3, 70, 1, 5, 0.5, 99.99], [
+            $sut->getMinLength(),
+            $sut->getMaxLength(),
+            $sut->getMinItems(),
+            $sut->getMaxItems(),
+            $sut->getMinimum(),
+            $sut->getMaximum(),
+        ]);
+    }
+
+    #[Test]
+    public function it_has_no_limits_when_none_is_given(): void
+    {
+        $sut = new Attribute('a', 'A');
+
+        self::assertNull($sut->getMinLength());
+        self::assertNull($sut->getMaxLength());
+        self::assertNull($sut->getMinItems());
+        self::assertNull($sut->getMaxItems());
+        self::assertNull($sut->getMinimum());
+        self::assertNull($sut->getMaximum());
+    }
+
+    #[Test]
+    public function it_accepts_todays_positional_arguments_and_has_no_limits(): void
+    {
+        $sut = new Attribute('a', 'A', 'description', true, AttributeType::TEXT(), true, 'v', null, null, 's', 1, 'ss', 2, true, true, null, true);
+
+        self::assertTrue($sut->isRepeatableSubSection());
+        self::assertNull($sut->getMinLength());
+        self::assertNull($sut->getMaxItems());
+        self::assertNull($sut->getMaximum());
+    }
+
+    #[Test]
+    public function it_keeps_zero_and_negative_limits_as_they_are(): void
+    {
+        $sut = new Attribute(
+            attributeId: 'a',
+            displayName: 'A',
+            minLength: 0,
+            maxItems: 0,
+            minimum: -5.5,
+            maximum: 0.0,
+        );
+
+        self::assertSame(0, $sut->getMinLength());
+        self::assertSame(0, $sut->getMaxItems());
+        self::assertSame(-5.5, $sut->getMinimum());
+        self::assertSame(0.0, $sut->getMaximum());
+        self::assertNull($sut->getMaxLength());
     }
 }
