@@ -31,6 +31,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\Attributes\DataProvider;
 use JTL\SCX\Lib\Channel\Client\AbstractApiModelTestCase;
+use JTL\SCX\Lib\Channel\Client\ObjectSerializer;
 
 /**
  * AttributeTest Class Doc Comment
@@ -155,6 +156,48 @@ class AttributeTest extends AbstractApiModelTestCase
                 'setIsRepeatableSubSection',
                 false
             ],
+            'assert property minLength' => [
+                'minLength',
+                'int',
+                'getMinLength',
+                'setMinLength',
+                true
+            ],
+            'assert property maxLength' => [
+                'maxLength',
+                'int',
+                'getMaxLength',
+                'setMaxLength',
+                true
+            ],
+            'assert property minItems' => [
+                'minItems',
+                'int',
+                'getMinItems',
+                'setMinItems',
+                true
+            ],
+            'assert property maxItems' => [
+                'maxItems',
+                'int',
+                'getMaxItems',
+                'setMaxItems',
+                true
+            ],
+            'assert property minimum' => [
+                'minimum',
+                'float',
+                'getMinimum',
+                'setMinimum',
+                true
+            ],
+            'assert property maximum' => [
+                'maximum',
+                'float',
+                'getMaximum',
+                'setMaximum',
+                true
+            ],
             'assert property subSection' => [
                 'subSection',
                 'string',
@@ -213,4 +256,181 @@ class AttributeTest extends AbstractApiModelTestCase
         }
     }
 
+    #[Test]
+    public function it_has_no_limits_by_default(): void
+    {
+        $sut = new Attribute();
+
+        self::assertNull($sut->getMinLength());
+        self::assertNull($sut->getMaxLength());
+        self::assertNull($sut->getMinItems());
+        self::assertNull($sut->getMaxItems());
+        self::assertNull($sut->getMinimum());
+        self::assertNull($sut->getMaximum());
+    }
+
+    #[Test]
+    public function it_lists_the_limits_between_isRepeatableSubSection_and_subSection(): void
+    {
+        $keys = array_keys(Attribute::attributeMap());
+        $start = array_search('isRepeatableSubSection', $keys, true);
+
+        self::assertSame(
+            ['isRepeatableSubSection', 'minLength', 'maxLength', 'minItems', 'maxItems', 'minimum', 'maximum', 'subSection'],
+            array_slice($keys, $start, 8)
+        );
+        self::assertSame($keys, array_keys(Attribute::openAPITypes()));
+        self::assertSame($keys, array_keys(Attribute::openAPIFormats()));
+    }
+
+    #[Test]
+    public function it_types_counts_as_int_and_numbers_as_float_without_a_format(): void
+    {
+        $types = Attribute::openAPITypes();
+        $formats = Attribute::openAPIFormats();
+
+        foreach (['minLength', 'maxLength', 'minItems', 'maxItems'] as $count) {
+            self::assertSame('int', $types[$count]);
+            self::assertNull($formats[$count]);
+        }
+        foreach (['minimum', 'maximum'] as $number) {
+            self::assertSame('float', $types[$number]);
+            self::assertNull($formats[$number]);
+        }
+    }
+
+    #[Test]
+    public function it_serializes_the_limits_with_their_json_names(): void
+    {
+        $sut = new Attribute([
+            'attributeId' => 'a',
+            'displayName' => 'A',
+            'minLength' => 3,
+            'maxLength' => 70,
+            'minItems' => 1,
+            'maxItems' => 5,
+            'minimum' => 0.5,
+            'maximum' => 99.99,
+        ]);
+
+        $json = (string)$sut;
+        $data = json_decode($json, true, 512, JSON_THROW_ON_ERROR);
+
+        self::assertStringContainsString('"maxLength": 70', $json);
+        self::assertSame(3, $data['minLength']);
+        self::assertSame(70, $data['maxLength']);
+        self::assertSame(1, $data['minItems']);
+        self::assertSame(5, $data['maxItems']);
+        self::assertSame(0.5, $data['minimum']);
+        self::assertSame(99.99, $data['maximum']);
+    }
+
+    #[Test]
+    public function it_sends_no_value_for_a_missing_limit(): void
+    {
+        $sut = new Attribute(['attributeId' => 'a', 'displayName' => 'A', 'maxLength' => 70]);
+
+        $data = json_decode((string)$sut, true, 512, JSON_THROW_ON_ERROR);
+
+        foreach (['minLength', 'minItems', 'maxItems', 'minimum', 'maximum'] as $limit) {
+            self::assertNull($data[$limit] ?? null);
+        }
+    }
+
+    #[Test]
+    public function it_reads_the_limits_back_from_json(): void
+    {
+        $sut = ObjectSerializer::deserialize(
+            json_decode('{"attributeId":"a","displayName":"A","maxLength":70,"maximum":99.99}'),
+            Attribute::class
+        );
+
+        self::assertSame(70, $sut->getMaxLength());
+        self::assertSame(99.99, $sut->getMaximum());
+        self::assertNull($sut->getMinLength());
+    }
+
+    #[Test]
+    public function it_is_valid_with_all_limits_set(): void
+    {
+        $sut = new Attribute([
+            'attributeId' => 'a',
+            'displayName' => 'A',
+            'minLength' => 0,
+            'maxLength' => 70,
+            'minItems' => 0,
+            'maxItems' => 5,
+            'minimum' => -5.5,
+            'maximum' => 99.99,
+        ]);
+
+        self::assertSame([], $sut->listInvalidProperties());
+        self::assertTrue($sut->valid());
+    }
+
+    #[Test]
+    public function it_is_valid_without_limits(): void
+    {
+        $sut = new Attribute(['attributeId' => 'a', 'displayName' => 'A']);
+
+        self::assertTrue($sut->valid());
+    }
+
+    #[DataProvider('countLimits')]
+    #[Test]
+    public function it_rejects_a_negative_count_limit(string $property): void
+    {
+        $sut = new Attribute(['attributeId' => 'a', 'displayName' => 'A', $property => -1]);
+
+        self::assertFalse($sut->valid());
+        self::assertContains(
+            "invalid value for '{$property}', must be bigger than or equal to 0.",
+            $sut->listInvalidProperties()
+        );
+    }
+
+    #[DataProvider('countLimits')]
+    #[Test]
+    public function it_accepts_a_count_limit_of_zero(string $property): void
+    {
+        $sut = new Attribute(['attributeId' => 'a', 'displayName' => 'A', $property => 0]);
+
+        self::assertTrue($sut->valid());
+    }
+
+    /** @return array<string, array{string}> */
+    public static function countLimits(): array
+    {
+        return [
+            'minLength' => ['minLength'],
+            'maxLength' => ['maxLength'],
+            'minItems' => ['minItems'],
+            'maxItems' => ['maxItems'],
+        ];
+    }
+
+    #[Test]
+    public function it_does_not_compare_a_maximum_with_its_minimum(): void
+    {
+        $sut = new Attribute([
+            'attributeId' => 'a',
+            'displayName' => 'A',
+            'minLength' => 10,
+            'maxLength' => 5,
+            'minItems' => 4,
+            'maxItems' => 2,
+            'minimum' => 9.5,
+            'maximum' => 1.5,
+        ]);
+
+        self::assertTrue($sut->valid());
+    }
+
+    #[Test]
+    public function it_accepts_a_negative_minimum_and_maximum(): void
+    {
+        $sut = new Attribute(['attributeId' => 'a', 'displayName' => 'A', 'minimum' => -10.5, 'maximum' => -0.5]);
+
+        self::assertTrue($sut->valid());
+    }
 }

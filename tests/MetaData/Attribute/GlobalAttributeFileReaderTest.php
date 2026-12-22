@@ -3,6 +3,7 @@
 namespace JTL\SCX\Lib\Channel\MetaData\Attribute;
 
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use InvalidArgumentException;
 use JsonException;
@@ -251,5 +252,120 @@ JSON
         $fileHandler->method('readContent')->willReturn($json);
 
         return $sut;
+    }
+
+    #[Test]
+    public function it_reads_the_six_limits_from_the_file(): void
+    {
+        $sut = $this->setupGlobalAttributeFileReader(
+            '[{"attributeId":"a","displayName":"A","minLength":3,"maxLength":70,"minItems":1,"maxItems":5,"minimum":0.5,"maximum":99.99}]'
+        );
+
+        $attribute = $sut->read('foo.json')[0];
+
+        self::assertSame(3, $attribute->getMinLength());
+        self::assertSame(70, $attribute->getMaxLength());
+        self::assertSame(1, $attribute->getMinItems());
+        self::assertSame(5, $attribute->getMaxItems());
+        self::assertSame(0.5, $attribute->getMinimum());
+        self::assertSame(99.99, $attribute->getMaximum());
+    }
+
+    #[Test]
+    public function it_reads_only_the_limits_that_the_file_has(): void
+    {
+        $sut = $this->setupGlobalAttributeFileReader(
+            '[{"attributeId":"a","displayName":"A","maxLength":70,"maxItems":5}]'
+        );
+
+        $attribute = $sut->read('foo.json')[0];
+
+        self::assertSame(70, $attribute->getMaxLength());
+        self::assertSame(5, $attribute->getMaxItems());
+        self::assertNull($attribute->getMinLength());
+        self::assertNull($attribute->getMinItems());
+        self::assertNull($attribute->getMinimum());
+        self::assertNull($attribute->getMaximum());
+    }
+
+    #[Test]
+    public function it_returns_no_limits_for_an_attribute_without_the_keys(): void
+    {
+        $sut = $this->setupGlobalAttributeFileReader('[{"attributeId":"a","displayName":"A"}]');
+
+        $attribute = $sut->read('foo.json')[0];
+
+        self::assertNull($attribute->getMinLength());
+        self::assertNull($attribute->getMaxLength());
+        self::assertNull($attribute->getMinItems());
+        self::assertNull($attribute->getMaxItems());
+        self::assertNull($attribute->getMinimum());
+        self::assertNull($attribute->getMaximum());
+    }
+
+    #[Test]
+    public function it_gives_each_attribute_of_the_file_its_own_limits(): void
+    {
+        $sut = $this->setupGlobalAttributeFileReader(
+            '[{"attributeId":"a","displayName":"A","maxLength":70},{"attributeId":"b","displayName":"B"},{"attributeId":"c","displayName":"C","maxLength":9}]'
+        );
+
+        $result = $sut->read('foo.json');
+
+        self::assertSame(70, $result[0]->getMaxLength());
+        self::assertNull($result[1]->getMaxLength());
+        self::assertSame(9, $result[2]->getMaxLength());
+    }
+
+    #[Test]
+    public function it_keeps_a_limit_of_zero_and_reads_an_explicit_null_as_null(): void
+    {
+        $sut = $this->setupGlobalAttributeFileReader(
+            '[{"attributeId":"a","displayName":"A","minLength":0,"minItems":0,"minimum":0,"maxLength":null}]'
+        );
+
+        $attribute = $sut->read('foo.json')[0];
+
+        self::assertSame(0, $attribute->getMinLength());
+        self::assertSame(0, $attribute->getMinItems());
+        self::assertSame(0.0, $attribute->getMinimum());
+        self::assertNull($attribute->getMaxLength());
+    }
+
+    #[Test]
+    public function it_reads_a_whole_number_minimum_and_maximum_as_float(): void
+    {
+        $sut = $this->setupGlobalAttributeFileReader(
+            '[{"attributeId":"a","displayName":"A","minimum":-5,"maximum":100}]'
+        );
+
+        $attribute = $sut->read('foo.json')[0];
+
+        self::assertSame(-5.0, $attribute->getMinimum());
+        self::assertSame(100.0, $attribute->getMaximum());
+    }
+
+    /** @return array<string, array{string}> */
+    public static function limitsOfTheWrongType(): array
+    {
+        return [
+            'maxLength as text' => ['"maxLength":"70"'],
+            'maxItems as fraction' => ['"maxItems":5.5'],
+            'minItems as text' => ['"minItems":"1"'],
+            'minLength as boolean' => ['"minLength":true'],
+            'minimum as text' => ['"minimum":"0.5"'],
+            'maximum as list' => ['"maximum":[1]'],
+        ];
+    }
+
+    #[DataProvider('limitsOfTheWrongType')]
+    #[Test]
+    public function it_fails_loudly_when_a_limit_has_the_wrong_type(string $limit): void
+    {
+        $sut = $this->setupGlobalAttributeFileReader('[{"attributeId":"a","displayName":"A",' . $limit . '}]');
+
+        $this->expectException(\TypeError::class);
+
+        $sut->read('foo.json');
     }
 }

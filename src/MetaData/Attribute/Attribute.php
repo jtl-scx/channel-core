@@ -47,7 +47,13 @@ class Attribute
         bool|null $isVariationDimension = null,
         bool|null $recommended = null,
         AttributeEnumValueList|null $values = null,
-        bool $isRepeatableSubSection = false
+        bool $isRepeatableSubSection = false,
+        int|null $minLength = null,
+        int|null $maxLength = null,
+        int|null $minItems = null,
+        int|null $maxItems = null,
+        float|null $minimum = null,
+        float|null $maximum = null
     ) {
         $this->attributeId = $attributeId;
         $this->displayName = $displayName;
@@ -154,5 +160,35 @@ class Attribute
     public function isRepeatableSubSection(): bool
     {
         return $this->isRepeatableSubSection;
+    }
+
+    public function getMinLength(): ?int
+    {
+        throw new \LogicException('not implemented');
+    }
+
+    public function getMaxLength(): ?int
+    {
+        throw new \LogicException('not implemented');
+    }
+
+    public function getMinItems(): ?int
+    {
+        throw new \LogicException('not implemented');
+    }
+
+    public function getMaxItems(): ?int
+    {
+        throw new \LogicException('not implemented');
+    }
+
+    public function getMinimum(): ?float
+    {
+        throw new \LogicException('not implemented');
+    }
+
+    public function getMaximum(): ?float
+    {
+        throw new \LogicException('not implemented');
     }
 }

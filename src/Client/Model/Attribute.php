@@ -518,6 +518,71 @@ class Attribute implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
 
+    public function getMinLength(): ?int
+    {
+        throw new \LogicException('not implemented');
+    }
+
+    public function setMinLength(?int $minLength): Attribute
+    {
+        throw new \LogicException('not implemented');
+    }
+
+
+    public function getMaxLength(): ?int
+    {
+        throw new \LogicException('not implemented');
+    }
+
+    public function setMaxLength(?int $maxLength): Attribute
+    {
+        throw new \LogicException('not implemented');
+    }
+
+
+    public function getMinItems(): ?int
+    {
+        throw new \LogicException('not implemented');
+    }
+
+    public function setMinItems(?int $minItems): Attribute
+    {
+        throw new \LogicException('not implemented');
+    }
+
+
+    public function getMaxItems(): ?int
+    {
+        throw new \LogicException('not implemented');
+    }
+
+    public function setMaxItems(?int $maxItems): Attribute
+    {
+        throw new \LogicException('not implemented');
+    }
+
+
+    public function getMinimum(): ?float
+    {
+        throw new \LogicException('not implemented');
+    }
+
+    public function setMinimum(?float $minimum): Attribute
+    {
+        throw new \LogicException('not implemented');
+    }
+
+
+    public function getMaximum(): ?float
+    {
+        throw new \LogicException('not implemented');
+    }
+
+    public function setMaximum(?float $maximum): Attribute
+    {
+        throw new \LogicException('not implemented');
+    }
+
     public function getDescription(): ?string
     {
         return $this->container['description'];
