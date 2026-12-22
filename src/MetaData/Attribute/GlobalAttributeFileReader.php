@@ -83,7 +83,13 @@ class GlobalAttributeFileReader
                 isVariationDimension: $attributeData['isVariationDimension'] ?? null,
                 recommended: $attributeData['recommended'] ?? null,
                 values: $values,
-                isRepeatableSubSection: $attributeData['isRepeatableSubSection'] ?? false
+                isRepeatableSubSection: $attributeData['isRepeatableSubSection'] ?? false,
+                minLength: $attributeData['minLength'] ?? null,
+                maxLength: $attributeData['maxLength'] ?? null,
+                minItems: $attributeData['minItems'] ?? null,
+                maxItems: $attributeData['maxItems'] ?? null,
+                minimum: $attributeData['minimum'] ?? null,
+                maximum: $attributeData['maximum'] ?? null
             );
             $attributeList[] = $attribute;
         }

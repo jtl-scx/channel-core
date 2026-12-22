@@ -43,6 +43,12 @@ class AttributeMapper
                 'description' => $attribute->getDescription(),
                 'isVariationDimension' => $attribute->isVariationDimension(),
                 'isRepeatableSubSection' => $attribute->isRepeatableSubSection(),
+                'minLength' => $attribute->getMinLength(),
+                'maxLength' => $attribute->getMaxLength(),
+                'minItems' => $attribute->getMinItems(),
+                'maxItems' => $attribute->getMaxItems(),
+                'minimum' => $attribute->getMinimum(),
+                'maximum' => $attribute->getMaximum(),
             ]);
         }
 

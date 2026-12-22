@@ -29,6 +29,12 @@ class Attribute
     private ?bool $recommended;
     private ?AttributeEnumValueList $values;
     private bool $isRepeatableSubSection;
+    private ?int $minLength;
+    private ?int $maxLength;
+    private ?int $minItems;
+    private ?int $maxItems;
+    private ?float $minimum;
+    private ?float $maximum;
 
     public function __construct(
         string $attributeId,
@@ -75,6 +81,12 @@ class Attribute
         $this->recommended = $recommended;
         $this->values = $values;
         $this->isRepeatableSubSection = $isRepeatableSubSection;
+        $this->minLength = $minLength;
+        $this->maxLength = $maxLength;
+        $this->minItems = $minItems;
+        $this->maxItems = $maxItems;
+        $this->minimum = $minimum;
+        $this->maximum = $maximum;
     }
 
     public function getAttributeId(): string
@@ -164,31 +176,31 @@ class Attribute
 
     public function getMinLength(): ?int
     {
-        throw new \LogicException('not implemented');
+        return $this->minLength;
     }
 
     public function getMaxLength(): ?int
     {
-        throw new \LogicException('not implemented');
+        return $this->maxLength;
     }
 
     public function getMinItems(): ?int
     {
-        throw new \LogicException('not implemented');
+        return $this->minItems;
     }
 
     public function getMaxItems(): ?int
     {
-        throw new \LogicException('not implemented');
+        return $this->maxItems;
     }
 
     public function getMinimum(): ?float
     {
-        throw new \LogicException('not implemented');
+        return $this->minimum;
     }
 
     public function getMaximum(): ?float
     {
-        throw new \LogicException('not implemented');
+        return $this->maximum;
     }
 }

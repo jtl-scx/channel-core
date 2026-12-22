@@ -63,6 +63,12 @@ class Attribute implements ModelInterface, ArrayAccess, \JsonSerializable
         'section' => 'string',
         'sectionPosition' => 'int',
         'isRepeatableSubSection' => 'bool',
+        'minLength' => 'int',
+        'maxLength' => 'int',
+        'minItems' => 'int',
+        'maxItems' => 'int',
+        'minimum' => 'float',
+        'maximum' => 'float',
         'subSection' => 'string',
         'subSectionPosition' => 'int',
         'description' => 'string',
@@ -89,6 +95,12 @@ class Attribute implements ModelInterface, ArrayAccess, \JsonSerializable
         'section' => null,
         'sectionPosition' => null,
         'isRepeatableSubSection' => null,
+        'minLength' => null,
+        'maxLength' => null,
+        'minItems' => null,
+        'maxItems' => null,
+        'minimum' => null,
+        'maximum' => null,
         'subSection' => null,
         'subSectionPosition' => null,
         'description' => null,
@@ -131,6 +143,12 @@ class Attribute implements ModelInterface, ArrayAccess, \JsonSerializable
         'section' => 'section',
         'sectionPosition' => 'sectionPosition',
         'isRepeatableSubSection' => 'isRepeatableSubSection',
+        'minLength' => 'minLength',
+        'maxLength' => 'maxLength',
+        'minItems' => 'minItems',
+        'maxItems' => 'maxItems',
+        'minimum' => 'minimum',
+        'maximum' => 'maximum',
         'subSection' => 'subSection',
         'subSectionPosition' => 'subSectionPosition',
         'description' => 'description',
@@ -154,6 +172,12 @@ class Attribute implements ModelInterface, ArrayAccess, \JsonSerializable
         'section' => 'setSection',
         'sectionPosition' => 'setSectionPosition',
         'isRepeatableSubSection' => 'setIsRepeatableSubSection',
+        'minLength' => 'setMinLength',
+        'maxLength' => 'setMaxLength',
+        'minItems' => 'setMinItems',
+        'maxItems' => 'setMaxItems',
+        'minimum' => 'setMinimum',
+        'maximum' => 'setMaximum',
         'subSection' => 'setSubSection',
         'subSectionPosition' => 'setSubSectionPosition',
         'description' => 'setDescription',
@@ -177,6 +201,12 @@ class Attribute implements ModelInterface, ArrayAccess, \JsonSerializable
         'section' => 'getSection',
         'sectionPosition' => 'getSectionPosition',
         'isRepeatableSubSection' => 'getIsRepeatableSubSection',
+        'minLength' => 'getMinLength',
+        'maxLength' => 'getMaxLength',
+        'minItems' => 'getMinItems',
+        'maxItems' => 'getMaxItems',
+        'minimum' => 'getMinimum',
+        'maximum' => 'getMaximum',
         'subSection' => 'getSubSection',
         'subSectionPosition' => 'getSubSectionPosition',
         'description' => 'getDescription',
@@ -277,6 +307,12 @@ class Attribute implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->container['section'] = $data['section'] ?? null;
         $this->container['sectionPosition'] = $data['sectionPosition'] ?? 0;
         $this->container['isRepeatableSubSection'] = $data['isRepeatableSubSection'] ?? false;
+        $this->container['minLength'] = $data['minLength'] ?? null;
+        $this->container['maxLength'] = $data['maxLength'] ?? null;
+        $this->container['minItems'] = $data['minItems'] ?? null;
+        $this->container['maxItems'] = $data['maxItems'] ?? null;
+        $this->container['minimum'] = $data['minimum'] ?? null;
+        $this->container['maximum'] = $data['maximum'] ?? null;
         $this->container['subSection'] = $data['subSection'] ?? null;
         $this->container['subSectionPosition'] = $data['subSectionPosition'] ?? 0;
         $this->container['description'] = $data['description'] ?? null;
@@ -321,6 +357,22 @@ class Attribute implements ModelInterface, ArrayAccess, \JsonSerializable
 
         if (!is_null($this->container['attributeValueValidation']) && (mb_strlen($this->container['attributeValueValidation']) > 1024)) {
             $invalidProperties[] = "invalid value for 'attributeValueValidation', the character length must be smaller than or equal to 1024.";
+        }
+
+        if (!is_null($this->container['minLength']) && $this->container['minLength'] < 0) {
+            $invalidProperties[] = "invalid value for 'minLength', must be bigger than or equal to 0.";
+        }
+
+        if (!is_null($this->container['maxLength']) && $this->container['maxLength'] < 0) {
+            $invalidProperties[] = "invalid value for 'maxLength', must be bigger than or equal to 0.";
+        }
+
+        if (!is_null($this->container['minItems']) && $this->container['minItems'] < 0) {
+            $invalidProperties[] = "invalid value for 'minItems', must be bigger than or equal to 0.";
+        }
+
+        if (!is_null($this->container['maxItems']) && $this->container['maxItems'] < 0) {
+            $invalidProperties[] = "invalid value for 'maxItems', must be bigger than or equal to 0.";
         }
 
         return $invalidProperties;
@@ -520,67 +572,73 @@ class Attribute implements ModelInterface, ArrayAccess, \JsonSerializable
 
     public function getMinLength(): ?int
     {
-        throw new \LogicException('not implemented');
+        return $this->container['minLength'];
     }
 
     public function setMinLength(?int $minLength): Attribute
     {
-        throw new \LogicException('not implemented');
+        $this->container['minLength'] = $minLength;
+        return $this;
     }
 
 
     public function getMaxLength(): ?int
     {
-        throw new \LogicException('not implemented');
+        return $this->container['maxLength'];
     }
 
     public function setMaxLength(?int $maxLength): Attribute
     {
-        throw new \LogicException('not implemented');
+        $this->container['maxLength'] = $maxLength;
+        return $this;
     }
 
 
     public function getMinItems(): ?int
     {
-        throw new \LogicException('not implemented');
+        return $this->container['minItems'];
     }
 
     public function setMinItems(?int $minItems): Attribute
     {
-        throw new \LogicException('not implemented');
+        $this->container['minItems'] = $minItems;
+        return $this;
     }
 
 
     public function getMaxItems(): ?int
     {
-        throw new \LogicException('not implemented');
+        return $this->container['maxItems'];
     }
 
     public function setMaxItems(?int $maxItems): Attribute
     {
-        throw new \LogicException('not implemented');
+        $this->container['maxItems'] = $maxItems;
+        return $this;
     }
 
 
     public function getMinimum(): ?float
     {
-        throw new \LogicException('not implemented');
+        return $this->container['minimum'];
     }
 
     public function setMinimum(?float $minimum): Attribute
     {
-        throw new \LogicException('not implemented');
+        $this->container['minimum'] = $minimum;
+        return $this;
     }
 
 
     public function getMaximum(): ?float
     {
-        throw new \LogicException('not implemented');
+        return $this->container['maximum'];
     }
 
     public function setMaximum(?float $maximum): Attribute
     {
-        throw new \LogicException('not implemented');
+        $this->container['maximum'] = $maximum;
+        return $this;
     }
 
     public function getDescription(): ?string
